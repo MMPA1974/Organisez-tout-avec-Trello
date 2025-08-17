@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trello - Organisez tout, en toute simplicité</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Nouvelle palette de couleurs 'premium' */
+        :root {
+            --primary-bg: #0C1A3A; /* Nouveau Bleu de nuit profond */
+            --secondary-bg: #0D1936; 
+            --card-bg: #1B2956; 
+            --text-color: #F8F9FA; 
+            --accent-blue: #4A90E2; 
+            --accent-pink: #FF69B4; /* Rose fuchsia */
+            --accent-yellow: #FFD700; /* Jaune or */
+            --accent-orange: #FF8C00; /* Orange vif */
+            --accent-red: #DC143C; /* Rouge vif */
+            --border-color: #3F51B5; 
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .cta-button {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            background-color: #213264; 
+        }
+        
+        .svg-icon {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+        }
+
+        .dialog-box {
+            background-color: #3F51B5;
+            border: 2px solid var(--accent-yellow);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            color: #E8EAF6;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            font-size: 0.95rem;
+        }
+
+        .dialog-box h4 {
+            color: var(--accent-yellow);
+        }
+
+        .color-blue { color: var(--accent-blue); }
+        .color-pink { color: var(--accent-pink); }
+        .color-yellow { color: var(--accent-yellow); }
+        .color-orange { color: var(--accent-orange); }
+        .color-red { color: var(--accent-red); }
+    </style>
+</head>
+<body class="bg-primary-bg text-text-color">
+
+    <!-- Section d'introduction (Hero) -->
+    <header class="py-24 text-center">
+        <div class="container">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4 leading-tight">
+                Organisez tout avec <a href="https://trello.com/" class="color-blue">Trello</a>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto text-center">
+                Un guide pratique et visuel pour transformer votre manière de travailler.
+            </p>
+            <a href="#definition" class="cta-button inline-block bg-accent-pink text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-pink-600">
+                Commencer le guide
+            </a>
+        </div>
+    </header>
+
+    <!-- Section de Définition -->
+    <section id="definition" class="py-20 bg-secondary-bg">
+        <div class="container text-center">
+            <h2 class="text-4xl font-bold mb-16 relative">
+                <span class="text-white relative z-10">Trello en 3 étapes : Tableaux, Listes, Cartes</span>
+                <span class="absolute left-1/2 -bottom-4 h-1 w-20 rounded-full bg-accent-blue transform -translate-x-1/2"></span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <!-- Carte 1: Tableaux -->
+                <div class="card p-8 bg-card-bg rounded-2xl border border-border-color shadow-xl">
+                    <div class="p-4 rounded-full w-16 h-16 bg-accent-blue flex items-center justify-center mb-6 svg-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2"><span class="color-blue">1. Les Tableaux</span> 🖼️</h3>
+                    <p class="text-gray-400 text-justify">Chaque projet est un **tableau**. C'est votre espace de travail central. Vous commencez par créer un tableau pour votre objectif : "Lancement du blog", "Organisation d'un voyage" ou "Projet de développement mobile".</p>
+                </div>
+                <!-- Carte 2: Listes -->
+                <div class="card p-8 bg-card-bg rounded-2xl border border-border-color shadow-xl">
+                    <div class="p-4 rounded-full w-16 h-16 bg-accent-pink flex items-center justify-center mb-6 svg-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h10M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2"><span class="color-pink">2. Les Listes</span> 📝</h3>
+                    <p class="text-gray-400 text-justify">Les listes représentent les **étapes de votre processus**. Vous les créez pour suivre le flux de votre travail : "**À faire**", "**En cours**", "**En attente de validation**" et "**Terminé**".</p>
+                </div>
+                <!-- Carte 3: Cartes -->
+                <div class="card p-8 bg-card-bg rounded-2xl border border-border-color shadow-xl">
+                    <div class="p-4 rounded-full w-16 h-16 bg-accent-yellow flex items-center justify-center mb-6 svg-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 4a2 2 0 012 2v2a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2h2zm6 0a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6a2 2 0 012-2h2zM9 14a2 2 0 012 2v2a2 2 0 01-2 2H7a2 2 0 01-2-2v-2a2 2 0 012-2h2zm6 0a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2a2 2 0 012-2h2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2"><span class="color-yellow">3. Les Cartes</span> 🃏</h3>
+                    <p class="text-gray-400 text-justify">Les cartes sont vos **tâches individuelles**. Elles représentent les actions à faire. Vous pouvez y mettre des checklists, des pièces jointes, et des dates d'échéance. Le tout est de faire glisser les cartes de liste en liste.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Scrum vs. Kanban -->
+    <section class="py-20">
+        <div class="container">
+            <h2 class="text-4xl font-bold text-center mb-16 relative">
+                <span class="text-white relative z-10">Guide Pratique : Scrum ou Kanban ?</span>
+                <span class="absolute left-1/2 -bottom-4 h-1 w-20 rounded-full bg-accent-blue transform -translate-x-1/2"></span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-center">
+                <!-- Cas 1: Projet itératif (Scrum) -->
+                <div class="p-8 bg-card-bg rounded-2xl border border-border-color shadow-xl">
+                    <h3 class="text-3xl font-bold text-white mb-4">Projet I. : L'application mobile (Scrum)</h3>
+                    <p class="text-gray-400 mb-6 text-center">Ici, le travail se fait par cycles courts et intenses, appelés **Sprints**. L'objectif est de livrer un produit fonctionnel à chaque fin de cycle. L'équipe se pose les questions suivantes :</p>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-700 rounded-lg border border-gray-600">
+                            <h4 class="text-xl font-semibold text-white">Le <b>Product Backlog</b> : Quoi faire ?</h4>
+                            <p class="text-gray-300 text-center">C'est le cahier des charges vivant. Les cartes sont toutes les fonctionnalités possibles : "Créer un compte", "Sauvegarder les favoris", "Partager une recette".</p>
+                        </div>
+                        <div class="dialog-box text-left">
+                            <h4 class="text-lg font-semibold mb-2">Mode d'emploi - Le plan de l'équipe</h4>
+                            <p><b>Question :</b> "Qu'est-ce qu'on s'engage à faire pour les deux prochaines semaines ?"</p>
+                            <p class="mt-2"><b>Décision :</b> "Pendant ce **Sprint**, nous allons nous concentrer sur la création du compte. Nous déplaçons les cartes **'Créer un compte'** et **'Se connecter'** vers la liste '**Sprint en cours**'."</p>
+                        </div>
+                        <div class="p-4 bg-gray-700 rounded-lg border border-gray-600">
+                            <h4 class="text-xl font-semibold text-white">Le <b>Daily Scrum</b> : Comment avance-t-on ?</h4>
+                            <p class="text-gray-300 text-center">Chaque matin, l'équipe se réunit devant le tableau Trello. Chaque membre répond à trois questions pour s'assurer que le sprint avance comme prévu :</p>
+                            <ul class="list-disc list-inside mt-2 text-gray-300 text-left">
+                                <li>Qu'ai-je fait hier ?</li>
+                                <li>Que vais-je faire aujourd'hui ?</li>
+                                <li>Qu'est-ce qui bloque mon travail ?</li>
+                            </ul>
+                        </div>
+                        <div class="dialog-box text-left">
+                            <h4 class="text-lg font-semibold mb-2">Mode d'emploi - Le point quotidien</h4>
+                            <p><b>Question :</b> "Est-ce qu'un membre est bloqué ?"</p>
+                            <p class="mt-2"><b>Réponse d'un Développeur :</b> "J'ai un problème avec la connexion à l'API de paiement. J'ai mis la carte **'Paiement en ligne'** dans la liste '**Bloqué**' et j'ai besoin d'aide."</p>
+                            <p class="mt-2"><b>L'équipe :</b> "Ok, nous allons t'aider après ce point. L'important c'est de voir le **blocage** et de ne pas laisser la carte en attente."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cas 2: Projet en flux continu (Kanban) -->
+                <div class="p-8 bg-card-bg rounded-2xl border border-border-color shadow-xl">
+                    <h3 class="text-3xl font-bold text-white mb-4">Projet II. : Le blog d'entreprise (Kanban)</h3>
+                    <p class="text-gray-400 mb-6 text-center">Ici, le travail est un **flux continu** sans cycles définis. Les articles passent d'une étape à l'autre sans interruption. L'objectif est de limiter le travail en cours pour éviter les goulots d'étranglement.</p>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-700 rounded-lg border border-gray-600">
+                            <h4 class="text-xl font-semibold text-white">Le flux de travail : Le tableau en action</h4>
+                            <p class="text-gray-300 text-center">Les listes représentent les étapes : "**Idées**" → "**Rédaction**" → "**Relecture**" → "**Publié**". Les cartes (articles) avancent de gauche à droite.</p>
+                        </div>
+                        <div class="dialog-box text-left">
+                            <h4 class="text-lg font-semibold mb-2">Mode d'emploi - De l'idée à la publication</h4>
+                            <p><b>Étape 1 :</b> Une idée d'article est ajoutée à la liste "**Idées**".</p>
+                            <p class="mt-2"><b>Étape 2 :</b> Un rédacteur prend la carte et la déplace dans la liste "**Rédaction**".</p>
+                            <p class="mt-2"><b>Étape 3 :</b> L'article est terminé. Le rédacteur le déplace vers "**Relecture**".</p>
+                            <p class="mt-2"><b>Étape 4 :</b> Une fois validé, il est déplacé dans la liste "**Publié**".</p>
+                        </div>
+                        <div class="p-4 bg-gray-700 rounded-lg border border-gray-600">
+                            <h4 class="text-xl font-semibold text-white">Limiter le travail en cours (WIP)</h4>
+                            <p class="text-gray-300 text-center">On met une **limite** au nombre de cartes dans une liste. Par exemple, la liste "**Rédaction**" ne peut pas contenir plus de 2 cartes à la fois.</p>
+                        </div>
+                        <div class="dialog-box text-left">
+                            <h4 class="text-lg font-semibold mb-2">Mode d'emploi - Éviter la surcharge</h4>
+                            <p><b>Scénario :</b> Un 3ème article est prêt à être rédigé, mais les deux cartes sont toujours en cours. Que faire ?</p>
+                            <p class="mt-2"><b>Action :</b> Personne ne peut prendre la nouvelle carte tant qu'une des deux cartes n'a pas été déplacée. Cela **oblige l'équipe à se concentrer** sur ce qui est en cours et à le finaliser, pour maintenir le flux fluide. Les blocages sont immédiatement visibles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section d'Argumentation -->
+    <section class="py-20 bg-secondary-bg">
+        <div class="container">
+            <h2 class="text-4xl font-bold text-center mb-16 relative">
+                <span class="text-white relative z-10">Pourquoi choisir Trello ?</span>
+                <span class="absolute left-1/2 -bottom-4 h-1 w-20 rounded-full bg-accent-orange transform -translate-x-1/2"></span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-lg border border-border-color bg-card-bg shadow-md">
+                    <h3 class="text-2xl font-semibold text-white mb-2"><span class="color-pink">Simplicité</span></h3>
+                    <p class="text-gray-400 text-justify">Trello est intuitif. Le glisser-déposer rend l'organisation de vos tâches aussi facile qu'un jeu d'enfant.</p>
+                </div>
+                <div class="p-6 rounded-lg border border-border-color bg-card-bg shadow-md">
+                    <h3 class="text-2xl font-semibold text-white mb-2"><span class="color-yellow">Flexibilité</span></h3>
+                    <p class="text-400 text-justify">Utilisez Trello pour le travail, pour un projet personnel ou pour planifier un voyage. Il s'adapte à tous vos besoins.</p>
+                </div>
+                <div class="p-6 rounded-lg border border-border-color bg-card-bg shadow-md">
+                    <h3 class="text-2xl font-semibold text-white mb-2"><span class="color-orange">Collaboration</span></h3>
+                    <p class="text-gray-400 text-justify">C'est l'outil parfait pour les équipes. Le travail est visible pour tous, ce qui renforce la transparence et l'efficacité.</p>
+                </div>
+                <div class="p-6 rounded-lg border border-border-color bg-card-bg shadow-md">
+                    <h3 class="text-2xl font-semibold text-white mb-2"><span class="color-blue">Intégrations</span></h3>
+                    <p class="text-400 text-justify">Connectez Trello à vos outils préférés comme Slack, Google Drive ou Dropbox pour une productivité sans faille.</p>
+                </div>
+                <div class="p-6 rounded-lg border border-border-color bg-card-bg shadow-md">
+                    <h3 class="text-2xl font-semibold text-white mb-2"><span class="color-red">Automatisation</span></h3>
+                    <p class="text-gray-400 text-justify">Gagnez du temps en automatisant les actions répétitives sur vos cartes. Laissez Trello faire le travail fastidieux à votre place.</p>
+                </div>
+                <div class="p-6 rounded-lg border border-border-color bg-card-bg shadow-md">
+                    <h3 class="text-2xl font-semibold text-white mb-2"><span class="color-pink">Sécurité</span></h3>
+                    <p class="text-gray-400 text-justify">Trello protège vos données avec des mesures de sécurité de pointe pour que vous puissiez vous concentrer sur vos projets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 text-center border-t border-border-color">
+        <p class="text-lg text-gray-400">Prêt à organiser votre vie ?</p>
+        <a href="https://trello.com/" target="_blank" class="cta-button inline-block bg-accent-pink text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-pink-600 mt-4">
+            Essayez Trello gratuitement
+        </a>
+    </footer>
+
+</body>
+</html>
